@@ -78,16 +78,6 @@ cmake --build build --parallel
 
 Аккумулятор в `Simulation.cpp` отделяет время расчёта от FPS. Поддержка стопок складывается из нескольких проходов по контактам. Для слабых сближений решатель гасит отскок. Модель использует AABB без вращения и трения.
 
-## Повторение проверок
-
-```powershell
-ctest --test-dir build --output-on-failure
-.\build\PhysicsLab3.exe --benchmark
-.\build\PhysicsLab3.exe --screenshots
-```
-
-Проверки записывают CSV в `results/`. Команда `--screenshots` заново снимает кадры из симуляции в `screenshots/`.
-
 ## Исходники
 
 | Файл | Назначение |
@@ -98,7 +88,6 @@ ctest --test-dir build --output-on-failure
 | [Scenes.cpp](src/Scenes.cpp) | Начальные условия и параметры для изменения на защите |
 | [Simulation.cpp](src/Simulation.cpp) | Аккумулятор времени, пауза и фиксированные шаги |
 | [Interface.cpp](src/Interface.cpp), [Draw.cpp](src/Draw.cpp) | Ввод и отрисовка |
-| [tools/](tools/) | Проверки, замеры и запись кадров |
 
 ## Использование ИИ
 
