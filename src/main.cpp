@@ -1,22 +1,9 @@
 #include "Interface.h"
 
-#ifdef PHYSICS_LAB_TOOLS
-#include "ToolCommands.h"
-#endif
-
 #include <exception>
 #include <iostream>
 
-int main(int argc, char* argv[]) try {
-#ifdef PHYSICS_LAB_TOOLS
-    if (argc > 1) {
-        return runToolCommand(argc, argv);
-    }
-#else
-    (void)argc;
-    (void)argv;
-#endif
-
+int main() try {
     sf::Font font;
     if (!loadDisplayFont(font)) {
         std::cerr << "The Segoe UI font is missing from Windows Fonts.\n";
